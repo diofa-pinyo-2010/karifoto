@@ -9,6 +9,8 @@ export function PipelineHeader({
   inProgressCount: number;
   completedCount: number;
 }) {
+  const upcomingCount = bookedCount - inProgressCount - completedCount;
+
   return (
     <header className="grid grid-cols-3 items-stretch gap-2 sm:flex sm:items-center sm:gap-4">
       <h1 className="sr-only">Pipeline</h1>
@@ -22,6 +24,18 @@ export function PipelineHeader({
         </span>
         <span className="text-xs tracking-normal text-muted-foreground uppercase sm:tracking-wider">
           Összes
+        </span>
+      </div>
+
+      <div className="flex h-full min-w-0 flex-col items-center gap-1 rounded-xl px-2 py-2.5 text-center sm:px-5">
+        <span aria-hidden="true" className="text-lg">
+          🗓️
+        </span>
+        <span className="text-3xl leading-none font-extrabold lg:text-4xl">
+          {countFormatter.format(upcomingCount)}
+        </span>
+        <span className="text-xs tracking-normal text-muted-foreground uppercase sm:tracking-wider">
+          Még hátravan
         </span>
       </div>
 
