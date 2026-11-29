@@ -1,3 +1,5 @@
+import { addDays, format, parseISO } from 'date-fns';
+
 import { Package, PhotoShootingStatus } from '@/generated/prisma/enums';
 import {
   isLightPlayChargeable,
@@ -5,6 +7,7 @@ import {
   LEDGER_ENTRY_CATEGORY_SIDE,
   PACKAGE_LABEL,
 } from '@/lib/constants';
+import { getBudapestDayKey } from '@/lib/utils';
 import { calculatePricing } from '@/server/pricing';
 
 import type {
@@ -74,6 +77,11 @@ type AdminStats = {
      */
     rows: { key: string; label: string; count: number }[];
   };
+  /**
+   * Shootings created per Budapest day (`yyyy-MM-dd`), cancelled ones included,
+   * from the first booking day to the last, with empty days as 0.
+   */
+  dailyBookings: { day: string; count: number }[];
 };
 
 /**
@@ -152,7 +160,27 @@ export function buildAdminStats({
         ),
       ),
     },
+    dailyBookings: buildDailyBookings(shootings),
   };
+}
+
+function buildDailyBookings(shootings: Pick<PhotoShooting, 'createdAt'>[]) {
+  const counts = new Map<string, number>();
+  for (const { createdAt } of shootings) {
+    const day = getBudapestDayKey(createdAt);
+    counts.set(day, (counts.get(day) ?? 0) + 1);
+  }
+  if (counts.size === 0) return [];
+
+  const days = [...counts.keys()].sort();
+  const last = days[days.length - 1];
+  const result: { day: string; count: number }[] = [];
+  // Calendar arithmetic on the day key, so DST changes cannot skip or repeat a day.
+  for (let day = days[0]; day <= last;) {
+    result.push({ day, count: counts.get(day) ?? 0 });
+    day = format(addDays(parseISO(day), 1), 'yyyy-MM-dd');
+  }
+  return result;
 }
 
 // Where light play is part of the package, `isLightPlaySelected` says nothing

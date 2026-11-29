@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { BookingsChart } from '@/components/BookingsChart';
 import { RefreshStatsButton } from '@/components/RefreshStatsButton';
 import { Button } from '@/components/ui/button';
 import {
@@ -129,6 +130,8 @@ export default async function StatsAdminPage() {
           </div>
         </CardContent>
       </Card>
+
+      <BookingsChart data={stats.dailyBookings} />
     </div>
   );
 }
