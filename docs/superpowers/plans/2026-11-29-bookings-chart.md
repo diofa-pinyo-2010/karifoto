@@ -80,7 +80,7 @@ git commit -m "feat(stats): daily bookings series"
 
 - [ ] **Step 2: Implement `BookingsChart`** (`'use client'`), modelled on the shadcn `ChartAreaDefault` example:
   - `chartConfig = { count: { label: 'Foglalás', color: 'var(--chart-1)' } } satisfies ChartConfig`.
-  - `CardHeader`: `CardTitle` „Foglalások”, `CardDescription` „Naponta létrejött fotózások, lemondottakkal együtt”.
+  - `CardHeader`: `CardTitle` „Foglalások”, `CardDescription` „Napi foglalások száma, lemondottakkal együtt”.
   - `data.length === 0` → `CardContent` with muted text „Még nincs foglalás.” and no chart/footer.
   - `AreaChart` with `CartesianGrid vertical={false}`, `XAxis dataKey="day"` (`tickLine={false} axisLine={false} tickMargin={8} minTickGap={24}`), `YAxis allowDecimals={false} width={24} tickLine={false} axisLine={false}`, `Area dataKey="count" type="monotone" fill/stroke="var(--color-count)" fillOpacity={0.4}`.
   - Day label helper (module-private): `shortDateFormatter.format(fromBudapestDayAndTime(day, '12:00'))` → „nov. 12.”; used by `XAxis tickFormatter` and `ChartTooltipContent labelFormatter` (`indicator="line"`).
