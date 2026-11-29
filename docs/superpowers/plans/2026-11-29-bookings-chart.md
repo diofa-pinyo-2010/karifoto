@@ -34,11 +34,13 @@
 ### Task 1: `dailyBookings` in admin stats
 
 **Files:**
+
 - Modify: `src/lib/admin-stats.ts` (type `AdminStats` ~L59, `buildAdminStats` ~L86–156)
 - Modify: `src/lib/queries.ts:843`
 - Test: `src/lib/admin-stats.test.ts`
 
 **Interfaces:**
+
 - Produces: `AdminStats.dailyBookings: { day: string; count: number }[]` — `day` is `'yyyy-MM-dd'` Budapest key, ascending, contiguous. Available as `stats.dailyBookings` from `getAdminStats()`.
 
 - [ ] **Step 1: Write failing tests** in a new `describe('dailyBookings')` block, using existing `makeShooting({ createdAt })` and `buildAdminStats({ shootings, ledgerSums: [] }).dailyBookings`:
@@ -68,11 +70,13 @@ git commit -m "feat(stats): daily bookings series"
 ### Task 2: Foglalások chart card
 
 **Files:**
+
 - Create (CLI): `src/components/ui/chart.tsx` via `pnpm dlx shadcn@latest add chart` (adds `recharts` to `package.json`)
 - Create: `src/components/BookingsChart.tsx`
 - Modify: `src/app/admin/(protected)/stats/page.tsx` (after the „Fotózások” `Card`)
 
 **Interfaces:**
+
 - Consumes: `stats.dailyBookings` from Task 1.
 - Produces: `export function BookingsChart({ data }: { data: { day: string; count: number }[] })`.
 
