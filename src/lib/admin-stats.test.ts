@@ -88,6 +88,7 @@ describe('buildAdminStats', () => {
   it('returns zeros and every package for empty input', () => {
     expect(buildAdminStats({ shootings: [], ledgerSums: [] })).toEqual({
       expectedIncome: 0,
+      dailyBookings: [],
       income: 0,
       expenses: 0,
       expectedProfit: 0,
@@ -295,5 +296,67 @@ describe('buildExpenseItems', () => {
     const [item] = buildExpenseItems([makeEntry({})]);
 
     expect(item.description).toBe('Bérleti díj');
+  });
+});
+
+describe('dailyBookings', () => {
+  const daily = (...createdAts: string[]) =>
+    buildAdminStats({
+      shootings: createdAts.map((createdAt) =>
+        makeShooting({ createdAt: new Date(createdAt) }),
+      ),
+      ledgerSums: [],
+    }).dailyBookings;
+
+  it('is empty without shootings', () => {
+    expect(daily()).toEqual([]);
+  });
+
+  it('counts a single day', () => {
+    expect(daily('2026-11-10T09:00:00Z', '2026-11-10T15:00:00Z')).toEqual([
+      { day: '2026-11-10', count: 2 },
+    ]);
+  });
+
+  it('fills gaps with zero', () => {
+    expect(daily('2026-11-10T09:00:00Z', '2026-11-13T09:00:00Z')).toEqual([
+      { day: '2026-11-10', count: 1 },
+      { day: '2026-11-11', count: 0 },
+      { day: '2026-11-12', count: 0 },
+      { day: '2026-11-13', count: 1 },
+    ]);
+  });
+
+  it('buckets by Budapest day', () => {
+    expect(daily('2026-11-30T23:30:00Z')).toEqual([
+      { day: '2026-12-01', count: 1 },
+    ]);
+  });
+
+  it('includes cancelled shootings', () => {
+    const { dailyBookings } = buildAdminStats({
+      shootings: [
+        makeShooting({
+          status: 'CANCELLED',
+          createdAt: new Date('2026-11-10T09:00:00Z'),
+        }),
+      ],
+      ledgerSums: [],
+    });
+
+    expect(dailyBookings).toEqual([{ day: '2026-11-10', count: 1 }]);
+  });
+
+  it('sorts unsorted input', () => {
+    expect(daily('2026-11-12T09:00:00Z', '2026-11-10T09:00:00Z')[0]).toEqual({
+      day: '2026-11-10',
+      count: 1,
+    });
+  });
+
+  it('steps one day across DST end', () => {
+    expect(
+      daily('2026-10-24T10:00:00Z', '2026-10-26T10:00:00Z').map((d) => d.day),
+    ).toEqual(['2026-10-24', '2026-10-25', '2026-10-26']);
   });
 });
