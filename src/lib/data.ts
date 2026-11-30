@@ -59,7 +59,7 @@ export const reviews = [
   },
 ];
 
-export const RATING = { score: '5,0', count: 113 };
+export const RATING = { score: '5,0', count: 138 };
 
 // --- Díszletek ---------------------------------------------------------------
 
