@@ -29,7 +29,7 @@ export function TimeSlotItem({
       </span>
       {allowedPackages.length > 0 && !taken && (
         <span className="font-bold text-destructive">
-          Csak {allowedPackages.map((p) => PACKAGE_LABEL[p]).join(', ')}
+          Csak {allowedPackages.map((p) => PACKAGE_LABEL[p]).join(', ')} csomag
         </span>
       )}
       <span
