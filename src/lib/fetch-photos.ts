@@ -16,6 +16,12 @@ import hofeherPelda3 from '@/photos/2026/decor-sets/hofeher-minta-3.jpg';
 import hofeherPelda4 from '@/photos/2026/decor-sets/hofeher-minta-4.jpg';
 import hofeherPelda5 from '@/photos/2026/decor-sets/hofeher-minta-5.jpg';
 import hofeherPelda6 from '@/photos/2026/decor-sets/hofeher-minta-6.jpg';
+import manofalva1 from '@/photos/2026/decor-sets/manofalva-1.jpg';
+import manofalva2 from '@/photos/2026/decor-sets/manofalva-2.jpg';
+import manofalva3 from '@/photos/2026/decor-sets/manofalva-3.jpg';
+import manofalva4 from '@/photos/2026/decor-sets/manofalva-4.jpg';
+import manofalva5 from '@/photos/2026/decor-sets/manofalva-5.jpg';
+import manofalva6 from '@/photos/2026/decor-sets/manofalva-6.jpg';
 import retro1 from '@/photos/2026/decor-sets/retro-1.jpg';
 import retro2 from '@/photos/2026/decor-sets/retro-2.jpg';
 import retro3 from '@/photos/2026/decor-sets/retro-3.jpg';
@@ -48,6 +54,14 @@ export const decorSetGalleries: Record<DecorSet, Photo[]> = {
     { ...retro4, alt: 'retro díszlet minta 4' },
     { ...retro5, alt: 'retro díszlet minta 5' },
     { ...retro6, alt: 'retro díszlet minta 6' },
+  ],
+  MANOFALVA: [
+    { ...manofalva1, alt: 'Manófalva díszlet minta' },
+    { ...manofalva2, alt: 'Manófalva díszlet minta 2' },
+    { ...manofalva3, alt: 'Manófalva díszlet minta 3' },
+    { ...manofalva4, alt: 'Manófalva díszlet minta 4' },
+    { ...manofalva5, alt: 'Manófalva díszlet minta 5' },
+    { ...manofalva6, alt: 'Manófalva díszlet minta 6' },
   ],
 };
 

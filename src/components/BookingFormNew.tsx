@@ -248,7 +248,7 @@ export function BookingFormNew({
     const result = await createBookingIntent({
       timeSlotId,
       packageKey: values.packageKey!,
-      // Csak a Mini csomagnál választ a vendég díszletet, különben mindkettő jár.
+      // Csak a Mini csomagnál választ a vendég díszletet, különben mindhárom jár.
       decorSetKey: isSingleDecorPackage ? values.decorKey : null,
       isLightPlaySelected: lightLocked || values.isLightPlaySelected,
       numberOfGuests: values.numberOfPeople,
@@ -388,7 +388,7 @@ export function BookingFormNew({
               </FieldLegend>
               <FieldDescription className={HINT_CLASS}>
                 {decorLocked
-                  ? `✅ A ${packageKey} csomagban mindkét díszletben fotózunk.`
+                  ? `✅ A ${packageKey} csomagban mindhárom díszletben fotózunk.`
                   : `${decorKey != null ? `✅ A ${DECOR_SET_LABEL[decorKey]} díszletben fogunk fotózni.` : 'A Mini csomaghoz válassz egy díszletet. Kattints a "?" ikonra, hogy megnézd a díszletet.'}`}
               </FieldDescription>
 

@@ -632,6 +632,7 @@ enum Package {
 enum DecorSet {
   HOFEHER
   RETRO
+  MANOFALVA
 }
 
 // Client emails only — admin emails are never recorded in SentEmail.

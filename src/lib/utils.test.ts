@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   getInitials,
   getShootingEndTime,
+  splitParagraphs,
   getUrlHostname,
   isBalanceCollected,
 } from '@/lib/utils';
@@ -86,5 +87,22 @@ describe('isBalanceCollected', () => {
         entry('INCOME_CLIENT_PAYMENT_EXTRA'),
       ]),
     ).toBe(false);
+  });
+});
+
+describe('splitParagraphs', () => {
+  it('keeps a single paragraph whole', () => {
+    expect(splitParagraphs('Egy bekezdés.')).toEqual(['Egy bekezdés.']);
+  });
+
+  it('splits on a blank line', () => {
+    expect(splitParagraphs('Első.\n\nMásodik.')).toEqual(['Első.', 'Második.']);
+  });
+
+  it('ignores extra blank lines and surrounding whitespace', () => {
+    expect(splitParagraphs('  Első. \n\n\n Második.\n')).toEqual([
+      'Első.',
+      'Második.',
+    ]);
   });
 });
