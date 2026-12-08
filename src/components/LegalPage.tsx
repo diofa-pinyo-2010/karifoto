@@ -127,8 +127,8 @@ function Impresszum() {
       <h2>A szolgáltatás</h2>
       <p>
         A Karifoto budapesti, saját stúdióban szervezett karácsonyi fotózást
-        kínál. A stúdióban két díszlet található: Hófehér és Retro. A Fényjáték
-        a díszletekben igénybe vehető extra szolgáltatás.
+        kínál. A stúdióban három díszlet található: Hófehér, Retro és Manófalva.
+        A Fényjáték a díszletekben igénybe vehető extra szolgáltatás.
       </p>
       <h2>Stúdió és tárhely</h2>
       <p>A stúdió címe: {STUDIO_ADDRESS}</p>

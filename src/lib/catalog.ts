@@ -118,7 +118,7 @@ const NUMBER_WORDS: Record<number, string> = { 1: 'egy', 2: 'két', 3: 'három' 
 
 const numberWord = (n: number) => NUMBER_WORDS[n] ?? String(n);
 
-/** Pl. `50 perc · két díszlet, fényjáték` — a csomag adataiból, nem kézzel írva. */
+/** Pl. `50 perc · három díszlet, fényjáték` — a csomag adataiból, nem kézzel írva. */
 export function buildSub({
   durationMinutes,
   decorSetsIncluded,

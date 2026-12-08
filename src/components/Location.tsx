@@ -27,7 +27,7 @@ export function Location() {
             <em>Budapest szívében.</em>
           </h2>
           <p className="brand-intro">
-            Belvárosi stúdiónkban két karácsonyi díszlettel várunk benneteket.
+            Belvárosi stúdiónkban három karácsonyi díszlettel várunk benneteket.
             Nézd meg a térképen, merre találsz minket.
           </p>
 
