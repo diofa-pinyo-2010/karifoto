@@ -53,9 +53,9 @@ other column changes. `decorSet = null` on a multi-set booking now reads as
   ruha pedig igazi karácsonyi hangulatot ad a képnek. Az aranyat elég egy apró
   részletben megjeleníteni, például egy hajcsatban vagy ékszerben.` /
   `Nem kell egyformába öltöznötök: jól mutat együtt, ha valaki pirosat visel, a
-  többiek pedig fehéret vagy bézst választanak.` — the builder checks how the
-  existing `tips` string is rendered and keeps the paragraph break if the
-  component supports one, otherwise joins with a space.
+  többiek pedig fehéret vagy bézst választanak.` — the paragraph break is shown: the `tips` renderer in `Sets.tsx`
+  (currently a single `<p>`) splits on a blank line (`\n\n`) into separate
+  paragraphs (approved).
 
 **Packages.** `decorSetsIncluded: 3` for CLASSIC, FAMILY and PARTY, so the
 generated copy reads `három díszlet` / `Fotózás három díszlettel`
