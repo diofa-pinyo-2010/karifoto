@@ -142,8 +142,8 @@ importers:
         specifier: ^3.2.12
         version: 3.2.12(next@16.4.6(@babel/core@7.29.7)(@types/node@24.19.2)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@halftome/szamlazz-client':
-        specifier: github:nemethricsi/szamlazz-client#advance-invoices
-        version: https://codeload.github.com/nemethricsi/szamlazz-client/tar.gz/fcfc94c0592803973b335f3d6e71b6d9dd30affa
+        specifier: file:vendor/halftome-szamlazz-client-2.0.0.tgz
+        version: file:vendor/halftome-szamlazz-client-2.0.0.tgz
       '@prisma/adapter-pg':
         specifier: ^7.10.0
         version: 7.10.0
@@ -768,8 +768,8 @@ packages:
   '@fontsource-variable/manrope@5.3.0':
     resolution: {integrity: sha512-6D5dgokHsWDDMtmXHznKa0hK229NN+1a4BLPmUCLqcO1Pw5EEhWY5RFt0AcXnVRAljFFPfRtLkJePQj6LSsV6g==}
 
-  '@halftome/szamlazz-client@https://codeload.github.com/nemethricsi/szamlazz-client/tar.gz/fcfc94c0592803973b335f3d6e71b6d9dd30affa':
-    resolution: {tarball: https://codeload.github.com/nemethricsi/szamlazz-client/tar.gz/fcfc94c0592803973b335f3d6e71b6d9dd30affa}
+  '@halftome/szamlazz-client@file:vendor/halftome-szamlazz-client-2.0.0.tgz':
+    resolution: {integrity: sha512-VlZ82d1813eTsUFtsGo+23hx/jZdRVcpMBGda0CUnWf7xPlAWqtwB2FZybZc0LonJamzhiVV8+X6cfP/bjh4Mw==, tarball: file:vendor/halftome-szamlazz-client-2.0.0.tgz}
     version: 2.0.0
     engines: {node: '>=20'}
 
@@ -5406,7 +5406,7 @@ snapshots:
 
   '@fontsource-variable/manrope@5.3.0': {}
 
-  '@halftome/szamlazz-client@https://codeload.github.com/nemethricsi/szamlazz-client/tar.gz/fcfc94c0592803973b335f3d6e71b6d9dd30affa':
+  '@halftome/szamlazz-client@file:vendor/halftome-szamlazz-client-2.0.0.tgz':
     dependencies:
       xmlbuilder2: 4.0.3
 
