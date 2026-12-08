@@ -18,7 +18,7 @@ import { Card, CardFooter } from '@/components/ui/card';
 import { MOBILE_BREAKPOINT } from '@/hooks/use-mobile';
 import { ALL_PACKAGES, packageIncludesAddOn } from '@/lib/catalog';
 import { decorSetSections, lightPlaySection } from '@/lib/data';
-import { cn } from '@/lib/utils';
+import { cn, splitParagraphs } from '@/lib/utils';
 
 type DecorSetSectionData = (typeof decorSetSections)[number];
 
@@ -264,7 +264,16 @@ function SetSection({ set }: { set: DecorSetSectionData }) {
               Öltözködési tippek: {label}
             </AccordionTrigger>
             <AccordionContent>
-              <p className="text-sm leading-relaxed text-brand-muted">{tips}</p>
+              <div className="flex flex-col gap-2">
+                {splitParagraphs(tips).map((paragraph, index) => (
+                  <p
+                    key={index}
+                    className="text-sm leading-relaxed text-brand-muted"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </AccordionContent>
           </AccordionItem>
         </Accordion>

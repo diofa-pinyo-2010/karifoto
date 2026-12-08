@@ -196,3 +196,11 @@ export function getUrlHostname(value: string) {
     return value;
   }
 }
+
+/** Üres sorral elválasztott bekezdésekre bontja a szöveget (pl. öltözködési tippek). */
+export function splitParagraphs(text: string): string[] {
+  return text
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter((paragraph) => paragraph !== '');
+}
