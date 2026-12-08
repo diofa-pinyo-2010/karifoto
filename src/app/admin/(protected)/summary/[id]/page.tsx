@@ -65,7 +65,7 @@ export default async function RemoteBookingSummaryPage({
           value={
             bookingIntent.decorSet
               ? DECOR_SET_LABEL[bookingIntent.decorSet]
-              : 'Mindkettő'
+              : 'Mindhárom'
           }
         />
         <SummaryRow
