@@ -42,18 +42,18 @@ other column changes. `decorSet = null` on a multi-set booking now reads as
 - key `MANOFALVA`, slug `manofalva`, label `Manófalva`
 - tagline: `Játékos, mesebeli hangulat`
 - description: `Piros-fehér csíkos fal, aranyszalagos karácsonyfa, a kandalló
-  mellett pedig ott a Mikulás postaládája. Manófalván már minden készen áll a
-  karácsonyra, csak ti hiányoztok! Gyertek, nézzetek körül együtt: vajon hány
-  manót találtok?`
+mellett pedig ott a Mikulás postaládája. Manófalván már minden készen áll a
+karácsonyra, csak ti hiányoztok! Gyertek, nézzetek körül együtt: vajon hány
+manót találtok?`
 - colors (hex picked from `manofalva-diszlet.jpg`; my call):
   Piros `#C0141C`, Zöld `#2E6B34`, Arany `#D4A017`
 - tips (two paragraphs, as given):
   `Manófalvához a piros, a fehér, a bézs és az arany illik a legjobban. Egy
-  fehér vagy bézs kötött pulcsi szépen kiemelkedik a színes háttérből, egy piros
-  ruha pedig igazi karácsonyi hangulatot ad a képnek. Az aranyat elég egy apró
-  részletben megjeleníteni, például egy hajcsatban vagy ékszerben.` /
+fehér vagy bézs kötött pulcsi szépen kiemelkedik a színes háttérből, egy piros
+ruha pedig igazi karácsonyi hangulatot ad a képnek. Az aranyat elég egy apró
+részletben megjeleníteni, például egy hajcsatban vagy ékszerben.` /
   `Nem kell egyformába öltöznötök: jól mutat együtt, ha valaki pirosat visel, a
-  többiek pedig fehéret vagy bézst választanak.` — the paragraph break is shown: the `tips` renderer in `Sets.tsx`
+többiek pedig fehéret vagy bézst választanak.` — the paragraph break is shown: the `tips` renderer in `Sets.tsx`
   (currently a single `<p>`) splits on a blank line (`\n\n`) into separate
   paragraphs (approved).
 
@@ -71,7 +71,7 @@ generated copy reads `három díszlet` / `Fotózás három díszlettel`
 - `BookingFormNew.tsx`: `mindkét díszletben` → `mindhárom díszletben`.
 - `Location.tsx`: `két karácsonyi díszlettel` → `három karácsonyi díszlettel`.
 - `LegalPage.tsx`: `A stúdióban három díszlet található: Hófehér, Retro és
-  Manófalva.` (approved).
+Manófalva.` (approved).
 - `Hero.tsx` has a commented-out "2 mesés díszlet" line — left alone.
 
 **Everything else follows the enum** (`DECOR_SET_LABEL`, admin zod enum,

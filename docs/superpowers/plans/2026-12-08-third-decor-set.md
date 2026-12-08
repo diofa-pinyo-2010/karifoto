@@ -43,6 +43,7 @@ same vars.
 ### Task 1: Enum, migration, catalog entry, images
 
 **Files:**
+
 - Modify: `prisma/schema.prisma` (`enum DecorSet`)
 - Create: `prisma/migrations/20261208120000_add_manofalva_decor_set/migration.sql`
 - Modify: `src/lib/catalog.ts` (`DECOR_SETS`, `PACKAGES`)
@@ -52,6 +53,7 @@ same vars.
 - Test: `src/lib/catalog.test.ts` (new)
 
 **Interfaces:**
+
 - Produces: `DecorSet.MANOFALVA`; `DECOR_SETS.MANOFALVA.tips` is a string containing exactly one `\n\n` (consumed by Task 2).
 
 - [ ] **Step 1: Write the failing tests** in `src/lib/catalog.test.ts`:
@@ -70,7 +72,11 @@ describe('decor sets', () => {
     expect(decorSetFromSlug('manófalva')).toBeNull();
   });
   it('lists Manófalva third', () => {
-    expect(ALL_DECOR_SETS.map((s) => s.key)).toEqual(['HOFEHER', 'RETRO', 'MANOFALVA']);
+    expect(ALL_DECOR_SETS.map((s) => s.key)).toEqual([
+      'HOFEHER',
+      'RETRO',
+      'MANOFALVA',
+    ]);
     expect(DECOR_SETS.MANOFALVA.label).toBe('Manófalva');
   });
 });
@@ -113,11 +119,13 @@ Then `pnpm db:generate` (dummy env vars as above).
 ### Task 2: Paragraph breaks in decor tips
 
 **Files:**
+
 - Modify: `src/lib/utils.ts` (add `splitParagraphs`)
 - Modify: `src/components/Sets.tsx:265-268` (tips rendering)
 - Test: `src/lib/utils.test.ts`
 
 **Interfaces:**
+
 - Produces: `splitParagraphs(text: string): string[]` — splits on one or more blank lines, trims each part, drops empty parts.
 
 - [ ] **Step 1: Write the failing tests** in `src/lib/utils.test.ts`:
@@ -131,7 +139,10 @@ describe('splitParagraphs', () => {
     expect(splitParagraphs('Első.\n\nMásodik.')).toEqual(['Első.', 'Második.']);
   });
   it('ignores extra blank lines and surrounding whitespace', () => {
-    expect(splitParagraphs('  Első. \n\n\n Második.\n')).toEqual(['Első.', 'Második.']);
+    expect(splitParagraphs('  Első. \n\n\n Második.\n')).toEqual([
+      'Első.',
+      'Második.',
+    ]);
   });
 });
 ```
@@ -147,6 +158,7 @@ describe('splitParagraphs', () => {
 ### Task 3: Copy that names the number of sets
 
 **Files:**
+
 - Modify: `src/components/BookingFormNew.tsx:391`
 - Modify: `src/components/Location.tsx:30`
 - Modify: `src/components/LegalPage.tsx:130`

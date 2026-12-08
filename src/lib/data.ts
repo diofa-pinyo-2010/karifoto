@@ -6,6 +6,7 @@ import { DecorSet } from '@/generated/prisma/enums';
 import { ADD_ONS, ALL_DECOR_SETS } from '@/lib/catalog';
 import { decorSetGalleries, lightPlayGallery } from '@/lib/fetch-photos';
 import hofeherDiszlet from '@/photos/2026/decor-sets/hofeher-diszlet.png';
+import manofalvaDiszlet from '@/photos/2026/decor-sets/manofalva-diszlet.jpg';
 import retroDiszlet from '@/photos/2026/decor-sets/retro-diszlet.jpg';
 import fenyjatekMain from '@/photos/2026/fenyjatek/fenyjatek-pelda-4.jpg';
 
@@ -74,6 +75,10 @@ const DECOR_SET_IMAGES: Record<
   RETRO: {
     mainImage: { ...retroDiszlet, alt: 'Retro díszlet' },
     gallery: decorSetGalleries.RETRO,
+  },
+  MANOFALVA: {
+    mainImage: { ...manofalvaDiszlet, alt: 'Manófalva díszlet' },
+    gallery: decorSetGalleries.MANOFALVA,
   },
 };
 

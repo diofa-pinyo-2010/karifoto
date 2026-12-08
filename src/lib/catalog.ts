@@ -70,7 +70,7 @@ export const PACKAGES = {
     editedImagesAllowance: 15,
     downloadableImages: 150,
     durationMinutes: 40,
-    decorSetsIncluded: 2,
+    decorSetsIncluded: 3,
     outfitChange: true,
     includedAddOns: [],
     visibility: 'pricingTable',
@@ -87,7 +87,7 @@ export const PACKAGES = {
     editedImagesAllowance: 20,
     downloadableImages: 200,
     durationMinutes: 50,
-    decorSetsIncluded: 2,
+    decorSetsIncluded: 3,
     outfitChange: true,
     includedAddOns: ['LIGHT_PLAY'],
     visibility: 'pricingTable',
@@ -104,7 +104,7 @@ export const PACKAGES = {
     editedImagesAllowance: 50,
     downloadableImages: 500,
     durationMinutes: 90,
-    decorSetsIncluded: 2,
+    decorSetsIncluded: 3,
     outfitChange: true,
     includedAddOns: ['LIGHT_PLAY'],
     visibility: 'hidden',
@@ -246,6 +246,19 @@ export const DECOR_SETS = {
       { name: 'Krém', hex: '#EBDDC4' },
     ],
     tips: 'A piros, zöld és krém árnyalataiból összeállított „Retro” díszletünkhöz a kockás, kötött és vintage hatású ruhák illenek a legjobban: bordó és zöld pulóverek, kockás ingek és szoknyák, mintás pizsamák, kötött sapkák és sálak. A krémszínű, természetes anyagok is nagyon szépen mutatnak a meleg fények között. Ha összehangolt színekben öltöztök, a kép még harmonikusabb lesz; nagy feliratokat és feltűnő logókat érdemes kerülni, így a képek időtlenek maradnak.',
+  },
+  MANOFALVA: {
+    slug: 'manofalva',
+    label: 'Manófalva',
+    tagline: 'Játékos, mesebeli hangulat',
+    description:
+      'Piros-fehér csíkos fal, aranyszalagos karácsonyfa, a kandalló mellett pedig ott a Mikulás postaládája. Manófalván már minden készen áll a karácsonyra, csak ti hiányoztok! Gyertek, nézzetek körül együtt: vajon hány manót találtok?',
+    colors: [
+      { name: 'Piros', hex: '#C0141C' },
+      { name: 'Zöld', hex: '#2E6B34' },
+      { name: 'Arany', hex: '#D4A017' },
+    ],
+    tips: 'Manófalvához a piros, a fehér, a bézs és az arany illik a legjobban. Egy fehér vagy bézs kötött pulcsi szépen kiemelkedik a színes háttérből, egy piros ruha pedig igazi karácsonyi hangulatot ad a képnek. Az aranyat elég egy apró részletben megjeleníteni, például egy hajcsatban vagy ékszerben.\n\nNem kell egyformába öltöznötök: jól mutat együtt, ha valaki pirosat visel, a többiek pedig fehéret vagy bézst választanak.',
   },
 } as const satisfies Record<DecorSet, DecorSetDefinition>;
 

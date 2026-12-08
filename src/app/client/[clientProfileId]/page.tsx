@@ -24,6 +24,7 @@ import {
 import { formatLongDate } from '@/lib/formatters';
 import { prisma } from '@/lib/prisma';
 import hofeherDiszlet from '@/photos/2026/decor-sets/hofeher-diszlet.png';
+import manofalvaDiszlet from '@/photos/2026/decor-sets/manofalva-diszlet.jpg';
 import retroDiszlet from '@/photos/2026/decor-sets/retro-diszlet.jpg';
 
 import type { DecorSet } from '@/generated/prisma/client';
@@ -31,6 +32,7 @@ import type { DecorSet } from '@/generated/prisma/client';
 const DECOR_SET_IMAGE: Record<DecorSet, typeof hofeherDiszlet> = {
   HOFEHER: hofeherDiszlet,
   RETRO: retroDiszlet,
+  MANOFALVA: manofalvaDiszlet,
 };
 
 // Public on purpose. The only thing protecting this page is the
