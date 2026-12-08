@@ -25,10 +25,12 @@ type DecorSetSectionData = (typeof decorSetSections)[number];
 /**
  * `sizes` nélkül a `next/image` a statikus import natív szélességéből
  * (több ezer px) ad 1x/2x `srcset`-et, így telefonon is a 3840px-es
- * változat jön le. A kártyák `lg` alatt a két oszlopos rácsban a viewport
- * felét, fölötte a `max-w-3xl` sáv felét kapják.
+ * változat jön le. A kártyák `sm` alatt két oszlopban a viewport felét
+ * (a harmadik középre kerül, ugyanakkorában), `sm`-től három oszlopban a
+ * harmadát, `lg`-től a `max-w-5xl` sáv harmadát kapják.
  */
-const NAV_CARD_IMAGE_SIZES = '(min-width: 1024px) 378px, 50vw';
+const NAV_CARD_IMAGE_SIZES =
+  '(min-width: 1024px) 330px, (min-width: 640px) 33vw, 50vw';
 
 /**
  * A díszlet- és fényjáték-szekciók fő képe (main image): `lg` alatt teljes szélesség,
@@ -51,17 +53,21 @@ export function Sets() {
           <div className="text-center">
             <p className="brand-eyebrow">Díszleteink</p>
             <h2 className="brand-heading">
-              Két mesés világ, ahol
+              Három mesés világ, ahol
               <br />
               <em>Ti vagytok a középpontban.</em>
             </h2>
           </div>
           <nav
             aria-label="Díszletek"
-            className="grid grid-cols-2 gap-3 lg:mx-auto lg:max-w-3xl"
+            className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:mx-auto lg:max-w-5xl"
           >
             {decorSetSections.map(({ key, anchor, label, mainImage }) => (
-              <a key={key} href={`#${anchor}`}>
+              <a
+                key={key}
+                href={`#${anchor}`}
+                className="max-sm:last:col-span-2 max-sm:last:mx-auto max-sm:last:w-[calc(50%-0.375rem)]"
+              >
                 <Card className="gap-0 shadow">
                   <Image
                     src={mainImage}
@@ -84,7 +90,7 @@ export function Sets() {
             ))}
           </nav>
           <p className="text-base text-brand-muted lg:mx-auto lg:max-w-2xl lg:text-xl">
-            2026-ban is két csodálatos díszlettel várunk benneteket. Mesés téli
+            2026-ban három csodálatos díszlettel várunk benneteket. Mesés téli
             varázslat, vagy otthonos meghitt hangulat? Nézzétek meg korábbi
             képeinket, és találjátok meg a hozzátok illőt.
           </p>
