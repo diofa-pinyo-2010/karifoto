@@ -56,8 +56,8 @@ export async function createBookingIntent(
     return { error: 'Add meg érvényes e-mail címed.' };
   }
 
-  const bothDecorSets = !requiresDecorChoice(input.packageKey);
-  if (!bothDecorSets && !input.decorSetKey) {
+  const allDecorSets = !requiresDecorChoice(input.packageKey);
+  if (!allDecorSets && !input.decorSetKey) {
     return { error: 'Válassz díszletet!.' };
   }
 
@@ -107,8 +107,7 @@ export async function createBookingIntent(
         name,
         email,
         package: input.packageKey,
-        decorSet:
-          bothDecorSets || !input.decorSetKey ? null : input.decorSetKey,
+        decorSet: allDecorSets || !input.decorSetKey ? null : input.decorSetKey,
         isLightPlaySelected: input.isLightPlaySelected,
         numberOfGuests: input.numberOfGuests,
         numberOfPets: input.numberOfPets,

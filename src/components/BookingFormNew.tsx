@@ -248,7 +248,7 @@ export function BookingFormNew({
     const result = await createBookingIntent({
       timeSlotId,
       packageKey: values.packageKey!,
-      // Csak a Mini csomagnál választ a vendég díszletet, különben mindkettő jár.
+      // Csak a Mini csomagnál választ a vendég díszletet, különben mindhárom jár.
       decorSetKey: isSingleDecorPackage ? values.decorKey : null,
       isLightPlaySelected: lightLocked || values.isLightPlaySelected,
       numberOfGuests: values.numberOfPeople,

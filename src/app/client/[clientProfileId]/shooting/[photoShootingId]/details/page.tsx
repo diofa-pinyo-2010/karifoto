@@ -417,7 +417,7 @@ function ClientPortalShootingDetails({
     shooting.isLightPlaySelected,
   );
 
-  // Díszletet csak a Mini csomagnál választanak; a másik kettőben mindkettő
+  // Díszletet csak a Mini csomagnál választanak; a többi csomagban mindhárom
   // benne van, ott egyet megnevezni félrevezető lenne.
   const chosenDecorSet = shooting.package === 'MINI' ? shooting.decorSet : null;
 
