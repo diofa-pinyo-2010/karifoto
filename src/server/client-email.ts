@@ -74,42 +74,53 @@ export async function changeClientEmail(
   }
   const email = plan.email;
 
+  // A visszavonást a hívás előtt regisztráljuk: ha a frissítés átment, de a
+  // válasz elveszett, a régi cím visszaírása akkor is helyes (idempotens).
   const stripeStep: ChangeStep = {
     name: 'Stripe customer',
-    run: async () => {
-      await stripe.customers.update(client.stripeCustomerId, { email });
-      return async () => {
+    run: async (registerUndo) => {
+      registerUndo(async () => {
         await stripe.customers.update(client.stripeCustomerId, {
           email: oldEmail,
         });
-      };
+      });
+      await stripe.customers.update(client.stripeCustomerId, { email });
     },
   };
 
   // A contact e-mail címe nem írható át, ezért cseréljük: új létrehozása a
-  // régi adataival, majd a régi törlése.
+  // régi adataival, majd a régi törlése. Minden részleges változtatás előtt
+  // regisztráljuk a visszavonását, hogy egy félúton elhasaló lépés se hagyjon
+  // jelentetlen maradékot.
   const resendStep: ChangeStep = {
     name: 'Resend contact',
-    run: async () => {
+    run: async (registerUndo) => {
       const { data: oldContact, error: getOldError } =
         await resend.contacts.get({ email: oldEmail });
-      if (getOldError?.name === 'not_found' || oldContact == null) {
-        assertNoResendError(
-          getOldError?.name === 'not_found' ? null : getOldError,
-          'get (régi)',
-        );
+      if (getOldError?.name === 'not_found') {
         return; // nincs contact, nincs mit cserélni
+      }
+      assertNoResendError(getOldError, 'get (régi)');
+      if (oldContact == null) {
+        throw new Error('Resend get (régi): üres válasz');
       }
 
       const { data: existingNew, error: getNewError } =
         await resend.contacts.get({ email });
-      if (getNewError && getNewError.name !== 'not_found') {
+      if (getNewError?.name !== 'not_found') {
         assertNoResendError(getNewError, 'get (új)');
       }
 
-      let createdNew = false;
+      const oldContactFields = {
+        unsubscribed: oldContact.unsubscribed,
+        firstName: oldContact.first_name ?? undefined,
+        lastName: oldContact.last_name ?? undefined,
+        properties: toCreateContactProperties(oldContact.properties ?? {}),
+      };
+
       if (existingNew != null) {
-        // Leiratkozott ügyfelet sosem iratunk vissza.
+        // Leiratkozott ügyfelet sosem iratunk vissza. Ezt visszavonáskor sem
+        // állítjuk vissza: a leiratkozott állapot a biztonságos irány.
         if (oldContact.unsubscribed && !existingNew.unsubscribed) {
           const { error } = await resend.contacts.update({
             email,
@@ -118,42 +129,41 @@ export async function changeClientEmail(
           assertNoResendError(error, 'update (új)');
         }
       } else {
+        // A létrehozás előtt regisztráljuk: ha a kérés átment, de hibát
+        // kaptunk, a törlés `not_found`-ja nem hiba.
+        registerUndo(async () => {
+          const { error } = await resend.contacts.remove({ email });
+          if (error?.name !== 'not_found') {
+            assertNoResendError(error, 'remove (új visszavonása)');
+          }
+        });
         const { error } = await resend.contacts.create({
           email,
-          unsubscribed: oldContact.unsubscribed,
-          firstName: oldContact.first_name ?? undefined,
-          lastName: oldContact.last_name ?? undefined,
-          properties: toCreateContactProperties(oldContact.properties ?? {}),
+          ...oldContactFields,
         });
         assertNoResendError(error, 'create (új)');
-        createdNew = true;
       }
 
+      // A törlés előtt regisztráljuk: ha a régi contact végül megmaradt, nem
+      // hozzuk létre újra.
+      registerUndo(async () => {
+        const { error: getError } = await resend.contacts.get({
+          email: oldEmail,
+        });
+        if (getError == null) return; // még megvan
+        if (getError.name !== 'not_found') {
+          assertNoResendError(getError, 'get (régi visszaállítása)');
+        }
+        const { error } = await resend.contacts.create({
+          email: oldEmail,
+          ...oldContactFields,
+        });
+        assertNoResendError(error, 'create (régi visszaállítása)');
+      });
       const { error: removeError } = await resend.contacts.remove({
         id: oldContact.id,
       });
-      if (removeError) {
-        // A régi még megvan: csak a most létrehozott újat kell eltüntetni.
-        if (createdNew) await resend.contacts.remove({ email });
-        assertNoResendError(removeError, 'remove (régi)');
-      }
-
-      return async () => {
-        const { error } = await resend.contacts.create({
-          email: oldEmail,
-          unsubscribed: oldContact.unsubscribed,
-          firstName: oldContact.first_name ?? undefined,
-          lastName: oldContact.last_name ?? undefined,
-          properties: toCreateContactProperties(oldContact.properties ?? {}),
-        });
-        assertNoResendError(error, 'create (régi visszaállítása)');
-        if (createdNew) {
-          const { error: removeNewError } = await resend.contacts.remove({
-            email,
-          });
-          assertNoResendError(removeNewError, 'remove (új visszavonása)');
-        }
-      };
+      assertNoResendError(removeError, 'remove (régi)');
     },
   };
 

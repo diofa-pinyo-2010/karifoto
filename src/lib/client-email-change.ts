@@ -54,7 +54,11 @@ export function toCreateContactProperties(
 export type ChangeStep = {
   name: string;
   // A lépés a saját visszavonását adja vissza, vagy semmit, ha nem változtatott.
-  run: () => Promise<(() => Promise<void>) | void>;
+  // Ha félúton változtat valamit, előre regisztrálja a visszavonását a
+  // `registerUndo`-val: azok akkor is lefutnak, ha maga a lépés hibára fut.
+  run: (
+    registerUndo: (undo: () => Promise<void>) => void,
+  ) => Promise<(() => Promise<void>) | void>;
 };
 
 export type StepRunResult =
@@ -67,32 +71,43 @@ export type StepRunResult =
       undoFailed: { step: string; error: unknown }[];
     };
 
-// Sorban futtatja a lépéseket. Az első hibánál a már lefutottakat fordított
-// sorrendben visszavonja; egy elhasaló visszavonás nem állítja meg a többit,
-// csak bekerül az `undoFailed`-be (azt ember javítja). Sosem dob.
+// Sorban futtatja a lépéseket. Az első hibánál a már regisztrált
+// visszavonásokat (a hibázó lépésé is) fordított sorrendben lefuttatja; egy
+// elhasaló visszavonás nem állítja meg a többit, csak bekerül az
+// `undoFailed`-be (azt ember javítja). Sosem dob.
 export async function runStepsWithRollback(
   steps: ChangeStep[],
 ): Promise<StepRunResult> {
-  const completed: { step: string; undo: () => Promise<void> }[] = [];
+  const undos: { step: string; undo: () => Promise<void> }[] = [];
 
   for (const step of steps) {
     try {
-      const undo = await step.run();
-      if (undo) completed.push({ step: step.name, undo });
+      const undo = await step.run((registered) =>
+        undos.push({ step: step.name, undo: registered }),
+      );
+      if (undo) undos.push({ step: step.name, undo });
     } catch (error) {
       const undone: string[] = [];
       const undoFailed: { step: string; error: unknown }[] = [];
 
-      for (const { step: name, undo } of completed.toReversed()) {
+      for (const { step: name, undo } of undos.toReversed()) {
         try {
           await undo();
-          undone.push(name);
+          if (!undone.includes(name)) undone.push(name);
         } catch (undoError) {
           undoFailed.push({ step: name, error: undoError });
         }
       }
 
-      return { ok: false, failedStep: step.name, error, undone, undoFailed };
+      return {
+        ok: false,
+        failedStep: step.name,
+        error,
+        undone: undone.filter(
+          (name) => !undoFailed.some((f) => f.step === name),
+        ),
+        undoFailed,
+      };
     }
   }
 

@@ -133,6 +133,29 @@ describe('runStepsWithRollback', () => {
     expect(result).toMatchObject({ ok: false, failedStep: 'b', undone: [] });
   });
 
+  it('runs undos the failing step registered before it threw', async () => {
+    const log: string[] = [];
+    const result = await runStepsWithRollback([
+      step(log, 'a'),
+      {
+        name: 'b',
+        run: async (registerUndo) => {
+          log.push('b half');
+          registerUndo(async () => {
+            log.push('undo b half');
+          });
+          throw new Error('b failed');
+        },
+      },
+    ]);
+    expect(log).toEqual(['a', 'b half', 'undo b half', 'undo a']);
+    expect(result).toMatchObject({
+      ok: false,
+      failedStep: 'b',
+      undone: ['b', 'a'],
+    });
+  });
+
   it('reports undo failures', async () => {
     const log: string[] = [];
     const result = await runStepsWithRollback([
