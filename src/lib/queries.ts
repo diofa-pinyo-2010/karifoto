@@ -454,6 +454,7 @@ const photoShootingDetailSelect = {
         resendId: true,
         sentAt: true,
         to: true,
+        type: true,
       },
       orderBy: { sentAt: 'desc' },
     },

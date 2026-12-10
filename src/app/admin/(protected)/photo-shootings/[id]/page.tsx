@@ -14,9 +14,11 @@ import {
 import { AddPriceAdjustmentDialog } from '@/components/AddPriceAdjustmentDialog';
 import { AdjustmentNoteTooltip } from '@/components/AdjustmentNoteTooltip';
 // import { DeletePriceAdjustmentButton } from '@/components/DeletePriceAdjustmentButton';
+import { ClientEmailField } from '@/components/admin/ClientEmailField';
 import { CopyButton } from '@/components/admin/CopyButton';
 import { DeadlineBadge } from '@/components/admin/DeadlineBadge';
 import { GiftLinkRow } from '@/components/admin/GiftLinkRow';
+import { ResendConfirmationEmailButton } from '@/components/admin/ResendConfirmationEmailButton';
 import { BalancePayment } from '@/components/BalancePayment';
 import { CancelPhotoShootingSection } from '@/components/CancelPhotoShootingSection';
 import { ChangeStartTimeButton } from '@/components/ChangeStartTimeButton';
@@ -41,6 +43,7 @@ import { ItemGroup } from '@/components/ui/item';
 import { Separator } from '@/components/ui/separator';
 import { env } from '@/env';
 import {
+  EmailType,
   PhotoShootingStatus,
   StaffProfileRole,
 } from '@/generated/prisma/enums';
@@ -298,7 +301,16 @@ export default async function PhotoShootingDetailPage({
                   </a>
                 }
               />
-              <DetailRow label="E-mail cím" value={client.owner.email} />
+              <DetailRow
+                label="E-mail cím"
+                value={
+                  <ClientEmailField
+                    photoShootingId={shooting.id}
+                    clientProfileId={client.id}
+                    email={client.owner.email}
+                  />
+                }
+              />
               {shooting.giftCode != null && (
                 <GiftLinkRow
                   url={`${env.NEXT_PUBLIC_SITE_URL}${giftRedeemPath(shooting.giftCode)}`}
@@ -794,6 +806,14 @@ export default async function PhotoShootingDetailPage({
                         description={email.subject}
                         href={resendEmailUrl(email.resendId)}
                         linkLabel="Email"
+                        actions={
+                          email.type ===
+                          EmailType.CLIENT_BOOKING_CONFIRMATION ? (
+                            <ResendConfirmationEmailButton
+                              shootingId={shooting.id}
+                            />
+                          ) : null
+                        }
                       />
                     ))}
                   </ItemGroup>
