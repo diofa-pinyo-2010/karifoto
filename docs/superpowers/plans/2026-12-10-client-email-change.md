@@ -35,10 +35,12 @@
 ### Task 1: Pure decisions — validation and Resend property mapping
 
 **Files:**
+
 - Create: `src/lib/client-email-change.ts`
 - Test: `src/lib/client-email-change.test.ts`
 
 **Interfaces:**
+
 - Produces:
   - `planClientEmailChange(input: { newEmail: string; currentEmail: string; emailTakenByOtherUser: boolean; isStaff: boolean }): { ok: true; email: string } | { ok: false; error: string }` — `email` is normalized.
   - `toCreateContactProperties(properties: Record<string, { type: 'string'; value: string } | { type: 'number'; value: number }>): Record<string, string | number>` — flattens what `resend.contacts.get` returns into what `contacts.create` accepts.
@@ -47,30 +49,51 @@
 
 ```ts
 describe('planClientEmailChange', () => {
-  const base = { currentEmail: 'regi@pelda.hu', emailTakenByOtherUser: false, isStaff: false };
+  const base = {
+    currentEmail: 'regi@pelda.hu',
+    emailTakenByOtherUser: false,
+    isStaff: false,
+  };
   it('accepts and normalizes a new email', () => {
-    expect(planClientEmailChange({ ...base, newEmail: '  Uj@Pelda.HU ' })).toEqual({ ok: true, email: 'uj@pelda.hu' });
+    expect(
+      planClientEmailChange({ ...base, newEmail: '  Uj@Pelda.HU ' }),
+    ).toEqual({ ok: true, email: 'uj@pelda.hu' });
   });
   it('rejects an invalid email', () => {
-    expect(planClientEmailChange({ ...base, newEmail: 'nem-email' }).ok).toBe(false);
+    expect(planClientEmailChange({ ...base, newEmail: 'nem-email' }).ok).toBe(
+      false,
+    );
   });
   it('rejects same email after normalization', () => {
-    expect(planClientEmailChange({ ...base, newEmail: 'REGI@pelda.hu' }).ok).toBe(false);
+    expect(
+      planClientEmailChange({ ...base, newEmail: 'REGI@pelda.hu' }).ok,
+    ).toBe(false);
   });
   it('rejects an email used by another user', () => {
-    expect(planClientEmailChange({ ...base, newEmail: 'uj@pelda.hu', emailTakenByOtherUser: true }).ok).toBe(false);
+    expect(
+      planClientEmailChange({
+        ...base,
+        newEmail: 'uj@pelda.hu',
+        emailTakenByOtherUser: true,
+      }).ok,
+    ).toBe(false);
   });
   it('rejects staff users', () => {
-    expect(planClientEmailChange({ ...base, newEmail: 'uj@pelda.hu', isStaff: true }).ok).toBe(false);
+    expect(
+      planClientEmailChange({ ...base, newEmail: 'uj@pelda.hu', isStaff: true })
+        .ok,
+    ).toBe(false);
   });
 });
 
 describe('toCreateContactProperties', () => {
   it('flattens typed values', () => {
-    expect(toCreateContactProperties({
-      first_shooting_booked_at: { type: 'string', value: 'Mon Dec 01 2026' },
-      n: { type: 'number', value: 2 },
-    })).toEqual({ first_shooting_booked_at: 'Mon Dec 01 2026', n: 2 });
+    expect(
+      toCreateContactProperties({
+        first_shooting_booked_at: { type: 'string', value: 'Mon Dec 01 2026' },
+        n: { type: 'number', value: 2 },
+      }),
+    ).toEqual({ first_shooting_booked_at: 'Mon Dec 01 2026', n: 2 });
   });
 });
 ```
@@ -83,6 +106,7 @@ Expected: FAIL — module/exports not found.
 - [ ] **Step 3: Implement both functions in `src/lib/client-email-change.ts`**
 
 Validate with `z.email()` after `normalizeEmail`; compare against `normalizeEmail(currentEmail)`. Check order: invalid → same → staff → taken. Hungarian errors:
+
 - invalid: `'Adj meg egy érvényes e-mail címet.'`
 - same: `'Az új e-mail cím megegyezik a jelenlegivel.'`
 - staff: `'Ez az ügyfél munkatárs is, az e-mail címe itt nem módosítható.'`
@@ -103,18 +127,31 @@ git commit -m "feat: client email change validation"
 ### Task 2: Step runner with reverse-order undo
 
 **Files:**
+
 - Modify: `src/lib/client-email-change.ts`
 - Test: `src/lib/client-email-change.test.ts`
 
 **Interfaces:**
+
 - Produces:
+
   ```ts
-  type ChangeStep = { name: string; run: () => Promise<(() => Promise<void>) | void> };
+  type ChangeStep = {
+    name: string;
+    run: () => Promise<(() => Promise<void>) | void>;
+  };
   type StepRunResult =
     | { ok: true }
-    | { ok: false; failedStep: string; error: unknown; undone: string[]; undoFailed: { step: string; error: unknown }[] };
+    | {
+        ok: false;
+        failedStep: string;
+        error: unknown;
+        undone: string[];
+        undoFailed: { step: string; error: unknown }[];
+      };
   function runStepsWithRollback(steps: ChangeStep[]): Promise<StepRunResult>;
   ```
+
   `run` returns its own undo (or nothing when it changed nothing). On the first throw, undos of completed steps run in **reverse** order; an undo that throws is recorded in `undoFailed` and the remaining undos still run. Never throws.
 
 - [ ] **Step 1: Write the failing tests** (fake steps pushing into a `log: string[]`)
@@ -145,9 +182,11 @@ git commit -m "feat: step runner with rollback for client email change"
 ### Task 3: Server action `changeClientEmail`
 
 **Files:**
+
 - Create: `src/server/client-email.ts`
 
 **Interfaces:**
+
 - Consumes: `planClientEmailChange`, `toCreateContactProperties`, `runStepsWithRollback` (Tasks 1–2); `stripe` from `@/lib/stripe`; `resend` from `@/lib/resend`; `prisma` from `@/lib/prisma`; `sendDiscordNotification` from `@/lib/discord`; `verifySession` from `@/lib/dal`; `BookingIntentStatus` from `@/generated/prisma/enums`.
 - Produces: `changeClientEmail(photoShootingId: string, clientProfileId: string, newEmail: string | null): Promise<{ error: string } | { ok: true }>` — signature fits `.bind(null, shooting.id, client.id)` + `EditableTextField`'s `onSave(value)`.
 
@@ -183,10 +222,12 @@ git commit -m "feat: changeClientEmail server action"
 ### Task 4: UI on the photo-shooting page
 
 **Files:**
+
 - Create: `src/components/admin/ClientEmailField.tsx`
 - Modify: `src/app/admin/(protected)/photo-shootings/[id]/page.tsx:301`
 
 **Interfaces:**
+
 - Consumes: `changeClientEmail` (Task 3).
 - Produces: `ClientEmailField({ photoShootingId, clientProfileId, email }: { photoShootingId: string; clientProfileId: string; email: string })`.
 

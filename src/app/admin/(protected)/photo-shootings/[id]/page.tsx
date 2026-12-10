@@ -14,6 +14,7 @@ import {
 import { AddPriceAdjustmentDialog } from '@/components/AddPriceAdjustmentDialog';
 import { AdjustmentNoteTooltip } from '@/components/AdjustmentNoteTooltip';
 // import { DeletePriceAdjustmentButton } from '@/components/DeletePriceAdjustmentButton';
+import { ClientEmailField } from '@/components/admin/ClientEmailField';
 import { CopyButton } from '@/components/admin/CopyButton';
 import { DeadlineBadge } from '@/components/admin/DeadlineBadge';
 import { GiftLinkRow } from '@/components/admin/GiftLinkRow';
@@ -298,7 +299,16 @@ export default async function PhotoShootingDetailPage({
                   </a>
                 }
               />
-              <DetailRow label="E-mail cím" value={client.owner.email} />
+              <DetailRow
+                label="E-mail cím"
+                value={
+                  <ClientEmailField
+                    photoShootingId={shooting.id}
+                    clientProfileId={client.id}
+                    email={client.owner.email}
+                  />
+                }
+              />
               {shooting.giftCode != null && (
                 <GiftLinkRow
                   url={`${env.NEXT_PUBLIC_SITE_URL}${giftRedeemPath(shooting.giftCode)}`}

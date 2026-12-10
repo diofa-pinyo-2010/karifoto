@@ -73,26 +73,26 @@ describe('toCreateContactProperties', () => {
   });
 });
 
-describe('runStepsWithRollback', () => {
-  function step(
-    log: string[],
-    name: string,
-    opts: { fail?: boolean; undo?: 'ok' | 'fail' | 'none' } = {},
-  ) {
-    return {
-      name,
-      run: async () => {
-        if (opts.fail) throw new Error(`${name} failed`);
-        log.push(name);
-        if (opts.undo === 'none') return;
-        return async () => {
-          if (opts.undo === 'fail') throw new Error(`undo ${name} failed`);
-          log.push(`undo ${name}`);
-        };
-      },
-    };
-  }
+function step(
+  log: string[],
+  name: string,
+  opts: { fail?: boolean; undo?: 'ok' | 'fail' | 'none' } = {},
+) {
+  return {
+    name,
+    run: async () => {
+      if (opts.fail) throw new Error(`${name} failed`);
+      log.push(name);
+      if (opts.undo === 'none') return;
+      return async () => {
+        if (opts.undo === 'fail') throw new Error(`undo ${name} failed`);
+        log.push(`undo ${name}`);
+      };
+    },
+  };
+}
 
+describe('runStepsWithRollback', () => {
   it('runs all steps and returns ok', async () => {
     const log: string[] = [];
     const result = await runStepsWithRollback([
