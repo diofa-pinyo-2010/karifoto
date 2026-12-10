@@ -117,6 +117,15 @@ export const markEmailSent = async (shootingId: string): Promise<void> => {
   }
 };
 
+/**
+ * Staff-triggered resend: removes the marker so the email-confirmation job
+ * sends again. Throws if Redis is unreachable — if the marker stayed, the job
+ * would skip silently while the UI reported success.
+ */
+export const clearEmailSent = async (shootingId: string): Promise<void> => {
+  await redis.del(emailConfirmKey(shootingId));
+};
+
 /** Short-lived "I'm working on it". Throws if Redis is unreachable — the job must retry, never guess. */
 /** Pure read — does NOT claim. Fail-open: a duplicate reminder beats a missed one. */
 export const wasReminderSent = async (

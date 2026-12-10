@@ -14,11 +14,14 @@ export function ExternalLinkItem({
   description,
   href,
   linkLabel,
+  actions,
 }: {
   title: React.ReactNode;
   description?: React.ReactNode;
   href?: string | null;
   linkLabel?: string;
+  /** Extra controls rendered before the link, e.g. a resend button. */
+  actions?: React.ReactNode;
 }) {
   return (
     <Item variant="outline" className="bg-card">
@@ -29,23 +32,26 @@ export function ExternalLinkItem({
         )}
       </ItemContent>
 
-      {href && (
+      {(href || actions != null) && (
         <ItemActions>
-          <Button
-            variant="ghost"
-            nativeButton={false}
-            render={
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={linkLabel}
-              />
-            }
-          >
-            {linkLabel}
-            <ExternalLinkIcon />
-          </Button>
+          {actions}
+          {href && (
+            <Button
+              variant="ghost"
+              nativeButton={false}
+              render={
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={linkLabel}
+                />
+              }
+            >
+              {linkLabel}
+              <ExternalLinkIcon />
+            </Button>
+          )}
         </ItemActions>
       )}
     </Item>
