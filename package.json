@@ -71,7 +71,7 @@
   },
   "devDependencies": {
     "@bprogress/next": "^3.2.12",
-    "@halftome/szamlazz-client": "github:nemethricsi/szamlazz-client#advance-invoices",
+    "@halftome/szamlazz-client": "file:vendor/halftome-szamlazz-client-2.0.0.tgz",
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
     "@react-email/ui": "6.11.0",
