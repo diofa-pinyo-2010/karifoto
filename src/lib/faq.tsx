@@ -9,7 +9,6 @@ import {
   PHOTO_DELIVERY_DEADLINE_DAYS_AFTER_CLIENT_MADE_SELECTION,
   DEPOSIT_AMOUNT,
   MAX_PERSONS_EXCLUDED_PARTY,
-  WEEKDAY_DISCOUNT_AMOUNT,
 } from '@/lib/constants';
 import { arrivalSuggestions } from '@/lib/constants-jsx';
 import { faqImages } from '@/lib/fetch-photos';
@@ -481,20 +480,6 @@ export const faqs: FaqItem[] = [
         <p>
           Ha karácsony előtt eljöttök fotózásra, akkor a nyers képeket
           mindenképp megkapjátok karácsonyig!
-        </p>
-      </>
-    ),
-  },
-  {
-    slug: 'faq-hetkoznapi-kedvezmeny',
-    q: '21. Hétköznapi kedvezmény?',
-    a: (
-      <>
-        <p>
-          Igen. Bár nem mindig elérhetőek a hétköznapi fotózásaink, de idén az
-          összes hétköznapi időpontra{' '}
-          <strong>{formatMoney(WEEKDAY_DISCOUNT_AMOUNT)}</strong> kedvezményt
-          adunk.
         </p>
       </>
     ),

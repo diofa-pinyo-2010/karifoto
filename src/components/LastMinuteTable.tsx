@@ -5,9 +5,8 @@ import { FaceSlightlyFrowningIcon } from 'lucide-react';
 import { BookingSelectionNote } from '@/components/BookingSelectionNote';
 import { useBookingSelection } from '@/components/BookingSelectionProvider';
 import { TimeSlotItem } from '@/components/TimeSlotItem';
-import { WeekdayNote } from '@/components/WeekdayNote';
 import { dateFormatter } from '@/lib/formatters';
-import { groupByDay, isWeekdayKey } from '@/lib/utils';
+import { groupByDay } from '@/lib/utils';
 
 import type { TimeSlotPublic } from '@/lib/queries';
 
@@ -49,7 +48,6 @@ export function LastMinuteTable({
                     <h3 className="text-xs font-semibold">
                       {dateFormatter.format(daySlots[0].startTime)}
                     </h3>
-                    {isWeekdayKey(dayKey) && <WeekdayNote />}
                   </div>
                   <ul className="flex flex-col gap-2">
                     {daySlots.map((slot) => (

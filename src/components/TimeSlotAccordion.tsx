@@ -5,19 +5,14 @@ import { FaceSlightlyFrowningIcon } from 'lucide-react';
 
 import { useBookingSelection } from '@/components/BookingSelectionProvider';
 import { TimeSlotItem } from '@/components/TimeSlotItem';
-import { WeekdayNote } from '@/components/WeekdayNote';
-import {
-  monthDayFormatter,
-  weekDayFormatter,
-  weekDayFormatterShort,
-} from '@/lib/formatters';
-import { isWeekdayKey, type GroupedSlots } from '@/lib/utils';
+import { monthDayFormatter, weekDayFormatter } from '@/lib/formatters';
+import { type GroupedSlots } from '@/lib/utils';
 
 import type { TimeSlotPublic } from '@/lib/queries';
 
-// SZEPTEMBER 13., VASÁRNAP/V
-const formatDayTitle = (date: Date, opts: { short: boolean }) =>
-  `${monthDayFormatter.format(date)}, ${opts.short ? weekDayFormatterShort.format(date) : weekDayFormatter.format(date)}`.toUpperCase();
+// SZEPTEMBER 13., VASÁRNAP
+const formatDayTitle = (date: Date) =>
+  `${monthDayFormatter.format(date)}, ${weekDayFormatter.format(date)}`.toUpperCase();
 
 export function TimeSlotAccordion({
   groupedTimeSlots,
@@ -50,8 +45,6 @@ export function TimeSlotAccordion({
       className="flex flex-col"
     >
       {days.map(([dayKey, daySlots]) => {
-        const isWeekday = isWeekdayKey(dayKey);
-
         return (
           <AccordionPrimitive.Item
             key={dayKey}
@@ -60,8 +53,7 @@ export function TimeSlotAccordion({
           >
             <AccordionPrimitive.Header className="flex">
               <AccordionPrimitive.Trigger className="group flex min-h-16 flex-1 items-center justify-between gap-2 py-4 text-left text-[11px] font-semibold tracking-wide focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ad7135]">
-                {formatDayTitle(daySlots[0].startTime, { short: isWeekday })}
-                {isWeekday && <WeekdayNote />}
+                {formatDayTitle(daySlots[0].startTime)}
                 <span
                   aria-hidden="true"
                   className="text-2xl leading-none font-normal text-[#657a70]"

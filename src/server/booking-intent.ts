@@ -6,11 +6,9 @@ import { earlyBirdDeadlineFromDayKey } from '@/lib/early-bird';
 import { prisma } from '@/lib/prisma';
 import { getSiteSettings } from '@/lib/queries';
 import { isPackageAllowed } from '@/lib/time-slot-packages';
-import { isWeekday } from '@/lib/utils';
 import {
   // attachEarlyBirdDiscount,
   attachLastMinuteDiscount,
-  attachWeekdayDiscount,
 } from '@/server/price-adjustments';
 
 import type { DecorSet, Package } from '@/generated/prisma/client';
@@ -139,15 +137,8 @@ export async function createBookingIntent(
           console.error(res.error);
         }
       }
-
-      if (isWeekday(intent.timeSlot.startTime)) {
-        const res = await attachWeekdayDiscount(intent.id);
-        if ('error' in res) {
-          console.error(res.error);
-        }
-      }
     } catch (err) {
-      console.error('Last minute and/or Weekday discount failed: ', err);
+      console.error('Last minute discount failed: ', err);
     }
 
     return { id: intent.id };
