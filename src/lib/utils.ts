@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from 'clsx';
-import { addDays, format, isWeekend, parseISO } from 'date-fns';
-import { formatInTimeZone, fromZonedTime, toZonedTime } from 'date-fns-tz';
+import { addDays, format, parseISO } from 'date-fns';
+import { formatInTimeZone, fromZonedTime } from 'date-fns-tz';
 import { twMerge } from 'tailwind-merge';
 
 import {
@@ -166,14 +166,6 @@ export function dayBounds(datetime: Date) {
 
 export function isBalanceCollected(ledgerEntries: LedgerEntry[]) {
   return ledgerEntries.some((entry) => SETTLES_BALANCE[entry.category]);
-}
-
-export function isWeekday(date: Date) {
-  return !isWeekend(toZonedTime(date, STUDIO_TZ));
-}
-
-export function isWeekdayKey(dayKey: string) {
-  return !isWeekend(parseISO(dayKey));
 }
 
 export function getDeliveryDeadline(
